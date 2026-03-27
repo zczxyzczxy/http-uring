@@ -20,21 +20,6 @@ i32 main(void) {
 
       InstallExecutable(executable);
     }
-    {
-      Executable executable = CreateExecutable((ExecutableOptions){
-        .output = "http-client",
-        .std=FLAG_STD_C2X,
-        .debug=0,
-        .warnings=FLAG_WARNINGS,
-        .error=FLAG_ERROR_MAX,
-        .optimization=FLAG_OPTIMIZATION,
-      });
-
-      AddFile(executable, "./client/*.c");
-
-      InstallExecutable(executable);
-
-    }
   }
   EndBuild();
 }
