@@ -4,9 +4,9 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
-#define RBUF_SIZE (1 << 16)
-#define RBUF_COUNT 256
-#define RPOOL_SIZE RBUF_SIZE * RBUF_COUNT
+#define RBUF_SIZE  (1 << 12)
+#define RBUF_COUNT 4096
+#define RPOOL_SIZE (RBUF_SIZE * RBUF_COUNT)
 
 #define RUN_STATUS_OK    0
 #define RUN_STATUS_ERR   1
@@ -70,4 +70,18 @@ typedef union uring_ud uring_ud_t;
 #define IOC_RECV    1
 #define IOC_SEND    2
 #define IOC_CONNECT 3
+
+#define HTTP_METHOD_UNKNOWN 0
+#define HTTP_METHOD_GET     1
+#define HTTP_METHOD_HEAD    2
+#define HTTP_METHOD_POST    3
+#define HTTP_METHOD_PUT     4
+#define HTTP_METHOD_DELETE  5
+
+struct http_request {
+    uint8_t  method;
+    char    *path;      // points into the receive buffer, not null-terminated
+    size_t   path_len;
+};
+typedef struct http_request http_request_t;
 
